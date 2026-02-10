@@ -1,0 +1,75 @@
+sncs:
+  - id: manglar_restauracion
+    nombre: Restauración de Manglar
+    area_ha_default: 1000
+    carbono:
+      modelo: sigmoid
+      tco2e_ha_total_default: 300
+      parametros:
+        # opcional por ahora
+        r: 0.18
+        t_mid: 8
+    salvaguardas_pct_default: 15
+    finanzas:
+      tasa_descuento_pct_default: 10
+      lineas:
+        - nombre: CAPEX restauración
+          categoria: CAPEX
+          tipo: one_time
+          valores_por_anio:
+            2027: -2500000
+        - nombre: OPEX monitoreo
+          categoria: OPEX
+          tipo: annual
+          valor_anual: -120000
+        - nombre: Ingreso carbono
+          categoria: REVENUE
+          tipo: carbon_linked
+  - id: bosque_andino_restauracion
+    nombre: Restauración de Bosque Andino
+    carbono:
+      modelo: lineal
+      tco2e_ha_total_default: 200
+    salvaguardas_pct_default: 20
+    finanzas:
+      tasa_descuento_pct_default: 10
+      lineas:
+        - nombre: CAPEX establecimiento
+          categoria: CAPEX
+          tipo: one_time
+          valores_por_anio:
+            2027: -1800000
+        - nombre: OPEX mantenimiento
+          categoria: OPEX
+          tipo: annual
+          valor_anual: -90000
+        - nombre: Ingreso por carbono
+          categoria: REVENUE
+          tipo: carbon_linked
+  - id: agroforesteria_pastos
+    nombre: Agroforestería en Pastos
+    carbono:
+      modelo: lineal
+      tco2e_ha_total_default: 120
+    salvaguardas_pct_default: 10
+    finanzas:
+      tasa_descuento_pct_default: 10
+      lineas:
+        - nombre: CAPEX implementación
+          categoria: CAPEX
+          tipo: one_time
+          valores_por_anio:
+            2027: -900000
+        - nombre: OPEX anual
+          categoria: OPEX
+          tipo: annual
+          valor_anual: -60000
+        - nombre: Ingreso productivo
+          categoria: REVENUE
+          tipo: annual
+          valor_anual: 85000
+        - nombre: Ingreso por carbono
+          categoria: REVENUE
+          tipo: carbon_linked
+  
+
